@@ -1,11 +1,13 @@
+version: 2
+
 before:
   hooks:
     - go mod download
 
 builds:
-  - id: "evmosd-darwin"
+  - id: hetud-darwin-amd64
     main: ./cmd/hetud
-    binary: bin/hetud
+    binary: hetud
     env:
       - CGO_ENABLED=1
       - CC=o64-clang
@@ -17,10 +19,10 @@ builds:
     flags:
       - -tags=cgo
     ldflags:
-      - -s -w -X github.com/cosmos/cosmos-sdk/version.Name=evmos -X github.com/cosmos/cosmos-sdk/version.AppName=hetud -X github.com/cosmos/cosmos-sdk/version.Version={{.Version}} -X github.com/cosmos/cosmos-sdk/version.Commit={{.Commit}}
-  - id: "evmosd-darwin-arm64"
+      - -s -w -X github.com/cosmos/cosmos-sdk/version.Name=hetu -X github.com/cosmos/cosmos-sdk/version.AppName=hetud -X github.com/cosmos/cosmos-sdk/version.Version={{.Version}} -X github.com/cosmos/cosmos-sdk/version.Commit={{.Commit}}
+  - id: hetud-darwin-arm64
     main: ./cmd/hetud
-    binary: bin/hetud
+    binary: hetud
     env:
       - CGO_ENABLED=1
       - CC=oa64-clang
@@ -32,10 +34,10 @@ builds:
     flags:
       - -tags=cgo
     ldflags:
-      - -s -w -X github.com/cosmos/cosmos-sdk/version.Name=evmos -X github.com/cosmos/cosmos-sdk/version.AppName=hetud -X github.com/cosmos/cosmos-sdk/version.Version={{.Version}} -X github.com/cosmos/cosmos-sdk/version.Commit={{.Commit}}
-  - id: "evmosd-linux"
+      - -s -w -X github.com/cosmos/cosmos-sdk/version.Name=hetu -X github.com/cosmos/cosmos-sdk/version.AppName=hetud -X github.com/cosmos/cosmos-sdk/version.Version={{.Version}} -X github.com/cosmos/cosmos-sdk/version.Commit={{.Commit}}
+  - id: hetud-linux-amd64
     main: ./cmd/hetud
-    binary: bin/hetud
+    binary: hetud
     env:
       - CGO_ENABLED=1
       - CC=gcc
@@ -47,10 +49,10 @@ builds:
     flags:
       - -tags=cgo
     ldflags:
-      - -s -w -X github.com/cosmos/cosmos-sdk/version.Name=evmos -X github.com/cosmos/cosmos-sdk/version.AppName=hetud -X github.com/cosmos/cosmos-sdk/version.Version={{.Version}} -X github.com/cosmos/cosmos-sdk/version.Commit={{.Commit}}
-  - id: "evmosd-linux-arm64"
+      - -s -w -X github.com/cosmos/cosmos-sdk/version.Name=hetu -X github.com/cosmos/cosmos-sdk/version.AppName=hetud -X github.com/cosmos/cosmos-sdk/version.Version={{.Version}} -X github.com/cosmos/cosmos-sdk/version.Commit={{.Commit}}
+  - id: hetud-linux-arm64
     main: ./cmd/hetud
-    binary: bin/hetud
+    binary: hetud
     env:
       - CGO_ENABLED=1
       - CC=aarch64-linux-gnu-gcc
@@ -62,10 +64,10 @@ builds:
     flags:
       - -tags=cgo
     ldflags:
-      - -s -w -X github.com/cosmos/cosmos-sdk/version.Name=evmos -X github.com/cosmos/cosmos-sdk/version.AppName=hetud -X github.com/cosmos/cosmos-sdk/version.Version={{.Version}} -X github.com/cosmos/cosmos-sdk/version.Commit={{.Commit}}
-  - id: "evmosd-windows"
+      - -s -w -X github.com/cosmos/cosmos-sdk/version.Name=hetu -X github.com/cosmos/cosmos-sdk/version.AppName=hetud -X github.com/cosmos/cosmos-sdk/version.Version={{.Version}} -X github.com/cosmos/cosmos-sdk/version.Commit={{.Commit}}
+  - id: hetud-windows-amd64
     main: ./cmd/hetud
-    binary: bin/hetud
+    binary: hetud
     env:
       - CGO_ENABLED=1
       - CC=x86_64-w64-mingw32-gcc
@@ -78,27 +80,33 @@ builds:
       - -tags=cgo
       - -buildmode=exe
     ldflags:
-      - -s -w -X github.com/cosmos/cosmos-sdk/version.Name=evmos -X github.com/cosmos/cosmos-sdk/version.AppName=hetud -X github.com/cosmos/cosmos-sdk/version.Version={{.Version}} -X github.com/cosmos/cosmos-sdk/version.Commit={{.Commit}}
+      - -s -w -X github.com/cosmos/cosmos-sdk/version.Name=hetu -X github.com/cosmos/cosmos-sdk/version.AppName=hetud -X github.com/cosmos/cosmos-sdk/version.Version={{.Version}} -X github.com/cosmos/cosmos-sdk/version.Commit={{.Commit}}
 
 archives:
-  - name_template: '{{ .ProjectName }}_{{ .Version }}_{{- title .Os }}_{{ .Arch }}'
+  - id: default
+    name_template: '{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}'
+    formats:
+      - tar.gz
     format_overrides:
       - goos: windows
-        format: zip
+        formats:
+          - zip
     builds:
-      - evmosd-darwin
-      - evmosd-darwin-arm64
-      - evmosd-windows
-      - evmosd-linux
-      - evmosd-linux-arm64
-  
+      - hetud-darwin-amd64
+      - hetud-darwin-arm64
+      - hetud-linux-amd64
+      - hetud-linux-arm64
+      - hetud-windows-amd64
+
 checksum:
   name_template: 'checksums.txt'
+
 changelog:
   sort: asc
   filters:
     exclude:
       - '^docs:'
       - '^test:'
+
 snapshot:
-  name_template: "{{ .Tag }}-next"
+  version_template: '{{ .Tag }}-next'
